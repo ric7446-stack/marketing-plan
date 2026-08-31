@@ -1,6 +1,6 @@
 # Consultores Security SAS — Propuesta de Erradicación y Sustitución
 
-**Entregable:** `CONSULTORES_SECURITY_SAS_Propuesta_Erradicacion.pptx` — 27 diapositivas, 16:9.
+**Entregable:** `CONSULTORES_SECURITY_SAS_Propuesta_Erradicacion.pptx` — 29 diapositivas, 16:9.
 
 Todas las diapositivas llevan la marca **CONSULTORES SECURITY SAS** en el encabezado.
 
@@ -25,22 +25,25 @@ Todas las diapositivas llevan la marca **CONSULTORES SECURITY SAS** en el encabe
 | 15 | Especificaciones técnicas mínimas: EPP y dotación |
 | 16 | Logística de campaña, alimentación y movilidad |
 | 17 | SST: ruta de ingreso seguro |
-| 18 | Mantenimiento del SG-SST en terreno |
-| 19 | Metas de producción y eficiencia logística |
-| 20 | Registro de campo: Núcleo 2001-131 (bitácora completa) |
-| 21 | Medición GPS, trazabilidad y cadena de evidencia |
-| 22 | Presupuesto y marco financiero |
-| 23 | Matriz de riesgos y estrategias de mitigación |
-| 24 | Fase II — Programa integral de sustitución productiva |
-| 25 | Modelo agroforestal y agricultura digital |
-| 26 | Presupuesto del programa de sustitución y cronograma |
-| 27 | Cierre — Garantía de ejecución estratégica |
+| 18 | Aptitud física: estándar de ingreso y batería de valoración |
+| 19 | Programa de acondicionamiento previo al despliegue |
+| 20 | Mantenimiento del SG-SST en terreno |
+| 21 | Metas de producción y eficiencia logística |
+| 22 | Registro de campo: Núcleo 2001-131 (bitácora completa) |
+| 23 | Medición GPS, trazabilidad y cadena de evidencia |
+| 24 | Presupuesto y marco financiero |
+| 25 | Matriz de riesgos y estrategias de mitigación |
+| 26 | Fase II — Programa integral de sustitución productiva |
+| 27 | Modelo agroforestal y agricultura digital |
+| 28 | Presupuesto del programa de sustitución y cronograma |
+| 29 | Cierre — Garantía de ejecución estratégica |
 
 ## Fuentes de contenido
 
 - `erradicacion_6.pptx` y `Strategic_Eradication_Logistics_6.pptx` — marco legal, cifras operativas, presupuesto de contratación, especificaciones técnicas.
 - `PROPUESTA_JHMG.docx` — programa de sustitución productiva en Nariño (Fase II).
 - Bitácora de campo del Núcleo 2001-131 y registro GPS — evidencia de ejecución.
+- Diapositivas 18 y 19 (aptitud física y acondicionamiento) — **contenido nuevo redactado para esta propuesta**, no proviene de los archivos fuente. Los umbrales de la batería y el cronograma de 18 días son un estándar propuesto por el operador y deben validarse con el área médica y de SST antes de presentarlos al cliente.
 
 ## Regenerar el archivo
 

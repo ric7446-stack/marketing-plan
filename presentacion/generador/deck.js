@@ -35,7 +35,7 @@ const ag = [
  ["03","Arquitectura del GME","El grupo móvil de 21 integrantes, perfiles, requisitos, remuneración y estructura organizacional completa."],
  ["04","Ecosistema de Seguridad","2.226 civiles GME y 2.224 efectivos policiales: CASEG, EMCAR/DICAR y UNADI en coordinación permanente."],
  ["05","Alcance del Contrato","Módulos UNSPSC: recursos humanos, movilidad, equipamiento, seguridad industrial y soporte tecnológico."],
- ["06","SST y Especificaciones","Ruta de ingreso seguro, EPP certificado, dotación con permetrina y mantenimiento del SG-SST en terreno."],
+ ["06","SST, Aptitud Física y Especificaciones","Ruta de ingreso seguro, estándar de aptitud física, acondicionamiento previo al despliegue, EPP certificado y SG-SST en terreno."],
  ["07","Ejecución y Evidencia","Registro de campo del Núcleo 2001-131, medición GPS, rendimiento por GME y validación satelital SIMCI/SIIMA."],
  ["08","Sustitución Productiva","Programa a 5 años en Nariño: 10.000 familias, 20.000 hectáreas y sistemas agroforestales inteligentes."]
 ];
@@ -461,7 +461,70 @@ rt.forEach((r,i)=>{
 L.foot(S, "17", "Marco normativo: Código Sustantivo del Trabajo Art. 348 · Resolución 2346 de 2007 · Decreto 1072 de 2015 · Resolución 0312 de 2019.");
 S.addNotes("Tres pasos obligatorios antes de que cualquier persona entre a zona.");
 
-/* ── 18 · SG-SST EN TERRENO ──────────────────────────────── */
+/* ── 18 · APTITUD FÍSICA: ESTÁNDAR DE INGRESO ────────────── */
+S = p.addSlide(); L.base(S, "bg_deep.png");
+L.head(S, "Aptitud Física: Estándar de Ingreso y Batería de Valoración", "El perfil del erradicador exige alta resistencia física y aclimatación al clima extremo: la batería mide esa exigencia antes de firmar el contrato.");
+const rows18 = [
+ L.hdrRow(["Prueba","Capacidad evaluada","Erradicador · Capataz","Jefe Zonal · Enfermero","Riesgo ocupacional que controla"]),
+ ["Marcha con carga","Resistencia aeróbica bajo peso","8 km con 15 kg en ≤ 90 min","6 km con 10 kg en ≤ 75 min","Fatiga acumulada en operaciones superiores a 30 días"],
+ ["Esfuerzo submáximo (Rockport 1,6 km)","VO₂ máx estimado","≥ 35 ml/kg/min","≥ 32 ml/kg/min","Evento cardiovascular en zona sin evacuación inmediata"],
+ ["Dinamometría de prensión manual","Fuerza de agarre sostenida","≥ 38 kgf (H) · ≥ 24 kgf (M)","≥ 32 kgf (H) · ≥ 20 kgf (M)","Lesión de mano y antebrazo por uso de machete y azadón"],
+ ["Levantamiento y transporte de carga","Fuerza lumbar y técnica","20 kg × 20 m · 5 repeticiones","15 kg × 20 m · 3 repeticiones","Lumbalgia y hernia discal — riesgo biomecánico GTC 45"],
+ ["Movilidad lumbo-pélvica y tamizaje osteomuscular","Flexibilidad y hallazgo previo","≥ 20 cm · sin hallazgo incapacitante","≥ 18 cm · sin hallazgo incapacitante","Desórdenes musculoesqueléticos por postura sostenida"],
+ ["Composición corporal (IMC y perímetro abdominal)","Riesgo cardiometabólico","IMC 18,5 – 29,9 · perímetro < 94 cm (H) / < 90 cm (M)","IMC 18,5 – 29,9 · perímetro < 94 cm (H) / < 90 cm (M)","Golpe de calor y descompensación en clima extremo"]
+].map((r,i)=> i===0 ? r : r.map((c,j)=>({ text:c, options:{ fill:{color: j===0? "123D22" : "0B2A16"}, color: j===0 ? C.ink : (j===2||j===3 ? C.lime : C.muted), bold: j===0||j===2||j===3, fontFace: (j===0||j===2||j===3)?F.h:F.b, align: (j===2||j===3)?"center":"left" } })));
+S.addTable(rows18, Object.assign(L.tableStyle(8.5), { x:0.52, y:1.86, w:12.29, colW:[2.10,2.05,2.65,2.65,2.84], rowH:0.55 }));
+const ap = [
+ ["Condición de aprobación","Se exige aprobar la totalidad de las pruebas. Un resultado por debajo del umbral no excluye de forma automática: activa un ciclo de acondicionamiento dirigido y una revaloración antes del cierre de la contratación de la fase."],
+ ["Prueba adicional · Enfermero","Arrastre y transporte de lesionado de 70 kg en 50 m con apoyo de un segundo integrante, más ascenso de camilla en pendiente portando el morral M-5. Verifica la capacidad real de estabilización previa a la evacuación."],
+ ["Revaloración y registro","Revaloración obligatoria al inicio de cada fase de 75–90 días y control intermedio al día 45 a cargo del enfermero del GME. Todo resultado se incorpora a la historia ocupacional y al PVE osteomuscular."]
+];
+ap.forEach((d,i)=>{
+  const x = 0.52 + i*4.17;
+  L.card(S, { x, y:5.88, w:3.97, h:1.06, fill:"0A2814", line:C.lime });
+  L.th(S, d[0], { x:x+0.20, y:5.96, w:3.57, h:0.28, fontSize:11.5, color:C.limeHot });
+  L.tx(S, d[1], { x:x+0.20, y:6.26, w:3.57, h:0.60, fontSize:9, valign:"top" });
+});
+L.foot(S, "18", "Estándar mínimo propuesto por el operador logístico — complementario, no sustitutivo, del concepto médico pre-ocupacional del Paso 1.");
+S.addNotes("La batería física traduce el requisito de alta resistencia del perfil en umbrales medibles y auditables, diferenciados por cargo.");
+
+/* ── 19 · PROGRAMA DE ACONDICIONAMIENTO ──────────────────── */
+S = p.addSlide(); L.base(S);
+L.head(S, "Programa de Acondicionamiento Previo al Despliegue", "Dieciocho días de habilitación física ejecutados en paralelo con la inducción del Paso 2, antes de que el GME entre a zona.");
+const pt = [
+ ["01","Días 1 – 3","Valoración y Clasificación",
+  ["Batería física completa y lectura conjunta con el concepto médico pre-ocupacional.","Clasificación en tres grupos de carga según resultado inicial.","Apertura de historia ocupacional y registro de patología previa en el PVE."]],
+ ["02","Días 4 – 10","Base Aeróbica y Control Postural",
+  ["Cinco sesiones semanales de 60 minutos dirigidas por profesional en actividad física.","Marcha progresiva de 4 a 8 km sin carga en terreno ondulado.","Fortalecimiento de core y cadena posterior; higiene postural y técnica de levantamiento."]],
+ ["03","Días 11 – 15","Fuerza Específica y Carga Progresiva",
+  ["Introducción de carga de 8 a 15 kg con la dotación real de campaña.","Gesto técnico de machete y azadón con control de repetición y rotación de miembro dominante.","Circuito de fuerza-resistencia tres veces por semana; hidratación y reposición de electrolitos."]],
+ ["04","Días 16 – 18","Aclimatación y Marcha Táctica",
+  ["Sesiones en horario y condiciones climáticas equivalentes a la zona de despliegue.","Marcha final de 8 km con 15 kg y EPP completo.","Simulacro de evacuación de lesionado y revaloración de cierre con certificado de habilitación."]]
+];
+pt.forEach((g,i)=>{
+  const x = 0.52 + i*3.13;
+  L.card(S, { x, y:1.90, w:2.93, h:3.16, fill:"0C3018" });
+  L.badge(S, { x:x+0.20, y:2.08, w:0.46, h:0.34, t:g[0], fs:12 });
+  L.tx(S, g[1], { x:x+0.78, y:2.08, w:1.95, h:0.34, fontSize:10.5, color:C.limeHot, valign:"middle" });
+  L.th(S, g[2], { x:x+0.20, y:2.54, w:2.53, h:0.60, fontSize:13.5 });
+  L.bullets(S, g[3], { x:x+0.20, y:3.20, w:2.53, h:1.72, fs:9.5, gap:5 });
+  if (i<3) S.addShape("rightArrow", { x:x+3.00, y:3.32, w:0.26, h:0.24, fill:{color:C.lime}, line:{type:"none"} });
+});
+L.card(S, { x:0.52, y:5.18, w:12.29, h:1.18, fill:"0A2814", line:C.lime });
+L.th(S, "Mantenimiento de la condición física durante la fase operativa", { x:0.74, y:5.26, w:6.0, h:0.28, fontSize:12.5, color:C.limeHot });
+[["Calentamiento pre-operacional","Diez minutos de movilidad articular y activación de cadena posterior, integrados a la charla pre-operacional diaria del SG-SST."],
+ ["Pausas activas y recuperación","Dos pausas activas por jornada (Ley 1355 de 2009, Art. 5) y estiramiento post-jornada dirigido por el enfermero del GME."],
+ ["Alerta temprana","Reporte de molestia incipiente al PVE antes de que se vuelva incapacidad, con reasignación temporal de tarea sin pérdida salarial."]].forEach((d,i)=>{
+  const x = 0.74 + i*4.06;
+  L.th(S, d[0], { x, y:5.58, w:3.82, h:0.26, fontSize:10.5 });
+  L.tx(S, d[1], { x, y:5.86, w:3.82, h:0.46, fontSize:9.5, valign:"top" });
+});
+L.card(S, { x:0.52, y:6.46, w:12.29, h:0.48, fill:C.lime, line:C.lime });
+S.addText("Meta del programa  ·  cero días-hombre perdidos por lesión osteomuscular evitable durante la fase operativa", { x:0.52, y:6.46, w:12.29, h:0.48, fontFace:F.h, fontSize:11, bold:true, color:C.dark, align:"center", valign:"middle", margin:0 });
+L.foot(S, "19", "En la bitácora del Núcleo 2001-131 ninguno de los seis días sin avance obedeció a lesión del personal: el programa busca sostener esa cifra en cero.");
+S.addNotes("Dieciocho días de acondicionamiento antes del despliegue y mantenimiento diario en terreno. El rendimiento de 2,1 hectáreas por GME/día depende de que el personal llegue y se mantenga apto.");
+
+/* ── 20 · SG-SST EN TERRENO ──────────────────────────────── */
 S = p.addSlide(); L.base(S);
 L.head(S, "Mantenimiento del SG-SST en Terreno", "Decreto 1072 de 2015 y Resolución 0312 de 2019 — el sistema no se acredita en oficina, se sostiene en campo.");
 const sg = [
@@ -476,10 +539,10 @@ sg.forEach((g,i)=>{
   L.th(S, g[4], { x:g[0]+0.86, y:g[1]+0.22, w:4.70, h:0.34, fontSize:15, color:C.limeHot, valign:"middle" });
   L.bullets(S, g[5], { x:g[0]+0.24, y:g[1]+0.72, w:5.37, h:1.36, fs:11, gap:6 });
 });
-L.foot(S, "18", "Cero tolerancia al riesgo: humanización del trabajo manual con estándares médicos y de protección superiores a la norma.");
+L.foot(S, "20", "Cero tolerancia al riesgo: humanización del trabajo manual con estándares médicos y de protección superiores a la norma.");
 S.addNotes("El SG-SST se sostiene con matriz PRAV, vigilancia epidemiológica, respuesta a incidentes y control de riesgos del terreno.");
 
-/* ── 19 · METAS DE PRODUCCIÓN ────────────────────────────── */
+/* ── 21 · METAS DE PRODUCCIÓN ────────────────────────────── */
 S = p.addSlide(); L.base(S, "bg_deep.png");
 L.head(S, "Metas de Producción: El Retorno de la Eficiencia Logística", "El rendimiento operativo es una función directa del bienestar y el abastecimiento del personal en terreno.");
 L.card(S, { x:0.52, y:1.90, w:12.29, h:1.86, fill:C.lime, line:C.lime });
@@ -506,10 +569,10 @@ mp.forEach((d,i)=>{
 L.card(S, { x:0.52, y:5.78, w:12.29, h:1.24, fill:"0A2814", line:C.lime });
 L.th(S, "Mecanismo de validación de resultados", { x:0.76, y:5.90, w:5.5, h:0.30, fontSize:13, color:C.limeHot });
 L.tx(S, "Los resultados son medidos, auditados y validados satelitalmente por entidades independientes:  SIMCI — Sistema Integrado de Monitoreo de Cultivos Ilícitos (Oficina de Naciones Unidas contra la Droga y el Delito, UNODC)  ·  SIIMA — Sistema Integrado de Monitoreo Antinarcóticos (DIRAN).  La medición en terreno se realiza con GPS por el Jefe Zonal de cada grupo y se consolida en el registro diario del núcleo.", { x:0.76, y:6.22, w:11.81, h:0.70, fontSize:11, valign:"top" });
-L.foot(S, "19");
+L.foot(S, "21");
 S.addNotes("2,1 hectáreas por GME por día. 157,5 por fase. Validado por SIMCI y SIIMA.");
 
-/* ── 20 · REGISTRO DE CAMPO ──────────────────────────────── */
+/* ── 22 · REGISTRO DE CAMPO ──────────────────────────────── */
 S = p.addSlide(); L.base(S);
 L.head(S, "Registro de Campo: Núcleo 2001-131", "Bitácora diaria de erradicación — Jefe Zonal Juan Germán Belalcázar Arciniegas · marzo de 2020 · veredas El Portal, Buenos Aires y La Florida.");
 const reg = [
@@ -553,10 +616,10 @@ S.addText("Núcleo 2001-131 · 14 días de operación continua", { x:9.76, y:2.9
 L.card(S, { x:9.60, y:5.36, w:3.21, h:1.54, fill:"0A2814", line:C.lime });
 L.th(S, "Factores de interrupción", { x:9.78, y:5.46, w:2.85, h:0.28, fontSize:11.5, color:C.limeHot });
 L.bullets(S, ["Bloqueos parciales de comunidad.","Tormentas eléctricas y clima adverso.","Espera de relevo de pelotón.","Presencia campesina en el área."], { x:9.78, y:5.78, w:2.85, h:1.02, fs:9.5, gap:3 });
-L.foot(S, "20", "Jefe Zonal Juan Germán Belalcázar Arciniegas — bitácora fuente de la medición reportada a DIRAN.");
+L.foot(S, "22", "Jefe Zonal Juan Germán Belalcázar Arciniegas — bitácora fuente de la medición reportada a DIRAN.");
 S.addNotes("Bitácora real del núcleo 2001-131: 18 registros, 12 lotes, 21,5718 hectáreas acumuladas.");
 
-/* ── 21 · MEDICIÓN GPS ───────────────────────────────────── */
+/* ── 23 · MEDICIÓN GPS ───────────────────────────────────── */
 S = p.addSlide(); L.base(S);
 L.head(S, "Medición GPS, Trazabilidad y Cadena de Evidencia", "Cada lote erradicado se levanta en campo con GPS, se cierra como polígono y se reporta con coordenadas, área y error de medición.");
 S.addImage({ path:"assets/photo_patrulla.png", x:0.52, y:1.90, w:3.30, h:4.80, sizing:{ type:"cover", w:3.30, h:4.80 } });
@@ -580,10 +643,10 @@ L.bullets(S, [
 L.card(S, { x:4.06, y:5.36, w:8.75, h:1.34, fill:"14522A", line:C.lime });
 L.th(S, "Por qué importa la trazabilidad", { x:4.28, y:5.46, w:5.0, h:0.28, fontSize:13, color:C.limeHot });
 L.tx(S, "La medición en terreno es el soporte del pago por resultado y del reporte oficial de hectáreas erradicadas. Un registro completo —coordenadas, área, error y evidencia fotográfica— permite auditar cada lote de forma independiente y elimina la discrecionalidad en la liquidación de la fase operativa.", { x:4.28, y:5.76, w:8.31, h:0.80, fontSize:11.5, valign:"top" });
-L.foot(S, "21", "Registro fotográfico de operación en terreno — Grupo Móvil de Erradicación con acompañamiento de la Fuerza Pública.");
+L.foot(S, "23", "Registro fotográfico de operación en terreno — Grupo Móvil de Erradicación con acompañamiento de la Fuerza Pública.");
 S.addNotes("El polígono GPS con error submétrico es la base del pago por resultado.");
 
-/* ── 22 · PRESUPUESTO ────────────────────────────────────── */
+/* ── 24 · PRESUPUESTO ────────────────────────────────────── */
 S = p.addSlide(); L.base(S, "bg_deep.png");
 L.head(S, "Presupuesto y Marco Financiero del Contrato", "Valor total de contratación aprobado, incluidos los impuestos de ley.");
 L.card(S, { x:0.52, y:1.86, w:12.29, h:1.66, fill:C.lime, line:C.lime });
@@ -608,10 +671,10 @@ L.card(S, { x:0.52, y:6.10, w:12.29, h:0.90, fill:"0C3018" });
   S.addText(d[0], { x, y:6.20, w:2.85, h:0.34, fontFace:F.h, fontSize:15, bold:true, color:C.limeHot, margin:0, valign:"middle" });
   L.tx(S, d[1], { x, y:6.54, w:2.85, h:0.36, fontSize:9.5, valign:"top" });
 });
-L.foot(S, "22");
+L.foot(S, "24");
 S.addNotes("Presupuesto: 29.619,8 millones COP entre vigencia 2020 y vigencia futura 2021.");
 
-/* ── 23 · MATRIZ DE RIESGOS ──────────────────────────────── */
+/* ── 25 · MATRIZ DE RIESGOS ──────────────────────────────── */
 S = p.addSlide(); L.base(S);
 L.head(S, "Matriz de Riesgos y Estrategias de Mitigación", "Tres frentes de exposición y el control asociado a cada uno.");
 const rk = [
@@ -634,10 +697,10 @@ rk.forEach((r,i)=>{
   S.addText("Mitigación", { x:x+0.42, y:4.44, w:3.13, h:0.28, fontFace:F.h, fontSize:11, bold:true, color:C.dark, margin:0, valign:"middle" });
   S.addText(r[2], { x:x+0.42, y:4.76, w:3.13, h:1.74, fontFace:F.b, fontSize:11, color:"17361F", margin:0, valign:"top" });
 });
-L.foot(S, "23", "Todo riesgo identificado cuenta con un control asignado, un responsable y un mecanismo de verificación documentado.");
+L.foot(S, "25", "Todo riesgo identificado cuenta con un control asignado, un responsable y un mecanismo de verificación documentado.");
 S.addNotes("Riesgos operativos, jurídicos y económicos, cada uno con su mitigación.");
 
-/* ── 24 · FASE II: SUSTITUCIÓN ───────────────────────────── */
+/* ── 26 · FASE II: SUSTITUCIÓN ───────────────────────────── */
 S = p.addSlide(); L.base(S, "bg_deep.png");
 L.head(S, "Fase II — Programa Integral de Sustitución Productiva", "Erradicación voluntaria, restauración ambiental y sistemas agroforestales inteligentes en la subregión de Tumaco, Nariño.");
 const sv = [["5 años","duración del programa"],["6","municipios de cobertura"],["10.000","familias beneficiarias"],["20.000 ha","área objetivo"],["$855.000","millones COP estimados"]];
@@ -668,10 +731,10 @@ L.th(S, "Apoyo económico por familia", { x:9.08, y:3.42, w:3.51, h:0.30, fontSi
   S.addText(d[1], { x:11.32, y, w:1.27, h:0.30, fontFace:F.h, fontSize:10, bold:true, color:C.lime, align:"right", valign:"middle", margin:0 });
 });
 L.tx(S, "Condicionado al cumplimiento de los acuerdos y al avance verificado.", { x:9.08, y:6.42, w:3.51, h:0.34, fontSize:8.5, color:C.dim, valign:"middle" });
-L.foot(S, "24");
+L.foot(S, "26");
 S.addNotes("La Fase II convierte la erradicación en transición productiva: 10.000 familias, 20.000 hectáreas, 5 años.");
 
-/* ── 25 · MODELO PRODUCTIVO Y AGRICULTURA DIGITAL ────────── */
+/* ── 27 · MODELO PRODUCTIVO Y AGRICULTURA DIGITAL ────────── */
 S = p.addSlide(); L.base(S);
 L.head(S, "Modelo Agroforestal y Agricultura Digital", "Sistemas productivos diversificados que reducen el riesgo económico, más la capa tecnológica que hace medible y trazable el programa.");
 L.card(S, { x:0.52, y:1.90, w:6.06, h:4.92, fill:"0C3018" });
@@ -699,10 +762,10 @@ tech.forEach((t,i)=>{
   S.addText(t, { x:x+0.28, y, w:2.36, h:0.36, fontFace:F.b, fontSize:9.5, color:C.muted, valign:"middle", margin:0 });
 });
 L.tx(S, "Estas herramientas se orientan al monitoreo, la gestión agronómica y la transparencia del programa, evitando tecnologías con impactos ambientales negativos. La trazabilidad QR habilita el acceso a mercados diferenciados que valoran la sostenibilidad.", { x:7.00, y:5.66, w:5.57, h:0.96, fontSize:10.5, valign:"top" });
-L.foot(S, "25");
+L.foot(S, "27");
 S.addNotes("Cinco sistemas agroforestales y catorce herramientas de agricultura digital por núcleo.");
 
-/* ── 26 · PRESUPUESTO SUSTITUCIÓN Y CRONOGRAMA ───────────── */
+/* ── 28 · PRESUPUESTO SUSTITUCIÓN Y CRONOGRAMA ───────────── */
 S = p.addSlide(); L.base(S, "bg_deep.png");
 L.head(S, "Presupuesto del Programa de Sustitución y Cronograma", "Distribución del presupuesto global del proyecto piloto (miles de millones COP) y hoja de ruta a cinco años.");
 L.card(S, { x:0.52, y:1.86, w:7.45, h:3.36, fill:"0B2C16" });
@@ -747,10 +810,10 @@ cr.forEach((d,i)=>{
   L.tx(S, d[1], { x:x+0.18, y:5.98, w:1.98, h:0.80, fontSize:10, valign:"top" });
   if (i<4) S.addShape("rightArrow", { x:x+2.38, y:6.02, w:0.28, h:0.26, fill:{color:C.lime}, line:{type:"none"} });
 });
-L.foot(S, "26");
+L.foot(S, "28");
 S.addNotes("El presupuesto del piloto asciende a 855.000 millones COP, concentrado en establecimiento de cultivos y apoyo a familias.");
 
-/* ── 27 · CIERRE ─────────────────────────────────────────── */
+/* ── 29 · CIERRE ─────────────────────────────────────────── */
 S = p.addSlide(); L.base(S, "bg_close.png");
 S.addText("CONSULTORES SECURITY SAS", { x:0.62, y:0.34, w:6.0, h:0.32, fontFace:F.h, fontSize:12, bold:true, color:C.lime, charSpacing:2.4, margin:0, valign:"middle" });
 S.addText("Garantía de Ejecución Estratégica", { x:0.62, y:0.74, w:9.0, h:0.62, fontFace:F.h, fontSize:30, bold:true, color:C.ink, margin:0, valign:"middle" });
